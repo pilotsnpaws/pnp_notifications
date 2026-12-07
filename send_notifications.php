@@ -66,7 +66,7 @@ $forum_id = '5' ; // we only care about the trip request forum
 
 // email contents constants (say that five times fast)
 define("topicUrlPrefix","https://www.pilotsnpaws.org/forum/viewtopic.php?t=");
-define("mapUrlPrefix","https://www.pilotsnpaws.org/maps/maps_single_trip.php?topic="); //add topicId to end of this to show map
+define("mapUrlPrefix","https://www.pilotsnpaws.org/forum/ext/pilotsnpaws/forum/maps/maps_single_trip.php?topic="); //add topicId to end of this to show map
 define("forumUcpUrl","https://www.pilotsnpaws.org/forum/ucp.php?i=164");
 define("forumTechUrl","https://www.pilotsnpaws.org/forum/viewforum.php?f=17");
 
@@ -111,7 +111,7 @@ if(!$result) {
 	
 	// log trip distance to stathat
 	// function logStathat($stathatAccount, $statName, $statValue, $statType, $environment) 
-	logStathat2('tripDistance', $topicDistance, 'value');
+	// logStathat2('tripDistance', $topicDistance, 'value');
 	newLine();
 		
 }
@@ -318,7 +318,7 @@ function buildEmails($topicId, $topicFromToText) {
 	// todo - add check here to make sure it matches
 	
 	// function logStathat($stathatAccount, $statName, $statValue, $statType, $environment) 
-	logStathat2('notifEmailsSent', $emailSentCounter, 'count');
+	// logStathat2('notifEmailsSent', $emailSentCounter, 'count');
 	newLine();
 	
 } // end buildEmails function
@@ -359,7 +359,7 @@ function logSend($topicId, $userId, $statusCode, $serverName, $databaseName) {
 		} else {
 			$notifyStatus = '2';	
 			echo logEvent("Error. SendGrid status code returned ($statusCode) was not 202. We didn't send emails!");
-		  logStathat2('notifEmailError', 1, 'count');
+		    // logStathat2('notifEmailError', 1, 'count');
 			newLine();
 		}
 	echo ("Sendgrid result for topic $topicId for user $userId was $statusCode");
